@@ -4,6 +4,22 @@ import { SectionHeading } from './About'
 
 const EXPERIENCES = [
   {
+    company: 'DeepInsights AI · Zeplyn AI',
+    role: 'Software Engineer Intern',
+    period: 'Jun 2026 – Aug 2026',
+    type: 'AI · Full-Stack',
+    dotColor: '#818cf8',
+    typeBg: 'rgba(129,140,248,0.08)',
+    typeBorder: 'rgba(129,140,248,0.2)',
+    typeText: '#a5b4fc',
+    tech: ['React', 'TypeScript', 'Python', 'Playwright', 'Docker'],
+    points: [
+      'Built an automated visual-regression pipeline: established a screenshot-capture convention across Playwright test runs and wrote a Python script that diffs current vs. prior run screenshots and emits a report to stdout.',
+      'Replaced a previously manual review process by feeding diff reports into the system knowledge base, streamlining how product updates and new features are surfaced for sales, marketing, and demos.',
+      'Contributed across the stack — translating mockups into responsive React/TypeScript components and exploring Python/Django server-side logic — while participating in Git/GitHub branching, code review, and deployment workflows.',
+    ],
+  },
+  {
     company: 'Runnon',
     role: 'Web Development Intern',
     period: 'Jun 2025 – Sep 2025',
@@ -49,22 +65,6 @@ const EXPERIENCES = [
       'Designed and implemented a computer vision OCR pipeline to extract structured text and tabular data from raw images at scale.',
       'Integrated Google Cloud Vision API alongside transformer-based OCR models to achieve high-accuracy text recognition.',
       'Developed automated table-to-CSV conversion algorithms that significantly reduced manual data entry time per dataset.',
-    ],
-  },
-  {
-    company: 'J.P. Morgan Chase & Co.',
-    role: 'Competitor, JPMorgan GenerationTech',
-    period: 'Oct 2022 – Nov 2022',
-    type: 'Program · Fintech',
-    dotColor: '#fbbf24',
-    typeBg: 'rgba(251,191,36,0.08)',
-    typeBorder: 'rgba(251,191,36,0.2)',
-    typeText: '#fde68a',
-    tech: ['Prototyping', 'Sustainability Tech', 'Presentation'],
-    points: [
-      'Collaborated in a team under JPMC mentorship to design a sustainability-focused technology solution aligned with UN Sustainable Development Goal 11.',
-      'Built an interactive app prototype to track energy usage, cost trends, and personalized reduction strategies for end users.',
-      'Delivered a final technical presentation and live demo to JPMC engineers and program evaluators.',
     ],
   },
   {

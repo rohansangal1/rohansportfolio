@@ -9,7 +9,7 @@ const SKILL_CATEGORIES = [
     colorBg: 'rgba(34,211,238,0.07)',
     colorBorder: 'rgba(34,211,238,0.2)',
     colorText: '#67e8f9',
-    skills: ['Python', 'JavaScript', 'Java', 'HTML', 'CSS'],
+    skills: ['Python', 'JavaScript', 'TypeScript', 'Java', 'HTML', 'CSS'],
   },
   {
     label: 'ML / AI',
@@ -25,7 +25,7 @@ const SKILL_CATEGORIES = [
     colorBg: 'rgba(52,211,153,0.07)',
     colorBorder: 'rgba(52,211,153,0.2)',
     colorText: '#6ee7b7',
-    skills: ['React.js', 'Node.js', 'Tailwind CSS', 'GeoPandas', 'Shapely', 'Google Cloud Vision'],
+    skills: ['React.js', 'Node.js', 'Django', 'Docker', 'Playwright', 'Git & GitHub', 'Tailwind CSS', 'GeoPandas', 'Shapely', 'Google Cloud Vision'],
   },
 ]
 
