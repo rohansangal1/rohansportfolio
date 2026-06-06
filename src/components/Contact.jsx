@@ -2,6 +2,7 @@ import { useRef } from 'react'
 import { motion, useInView } from 'framer-motion'
 import { Mail, Github, Linkedin, FileText, Phone } from 'lucide-react'
 import { SectionHeading } from './About'
+import ContactForm from './ContactForm'
 
 // CUSTOMIZE: Update these links as needed
 const CONTACT_LINKS = [
@@ -129,6 +130,8 @@ export default function Contact() {
             <Phone size={13} />
             (908) 392-0725
           </motion.p>
+
+          <ContactForm />
         </div>
       </div>
     </section>
