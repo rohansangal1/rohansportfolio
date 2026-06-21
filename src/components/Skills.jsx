@@ -29,13 +29,14 @@ const SKILL_CATEGORIES = [
   },
 ]
 
-function SkillChip({ name, colorBg, colorBorder, colorText, index, inView }) {
+function SkillChip({ name, colorHex, colorBg, colorBorder, colorText, index, inView }) {
   return (
     <motion.span
       initial={{ opacity: 0, scale: 0.85, y: 10 }}
       animate={inView ? { opacity: 1, scale: 1, y: 0 } : {}}
       transition={{ duration: 0.35, delay: 0.05 * index }}
-      className="inline-flex items-center px-4 py-2 rounded-lg text-sm font-medium font-mono cursor-default transition-all duration-200 hover:-translate-y-0.5"
+      whileHover={{ y: -3, boxShadow: `0 6px 24px ${colorHex}33`, borderColor: colorHex }}
+      className="inline-flex items-center px-4 py-2 rounded-lg text-sm font-medium font-mono cursor-default"
       style={{
         background: colorBg,
         border: `1px solid ${colorBorder}`,
@@ -94,6 +95,7 @@ export default function Skills() {
                   <SkillChip
                     key={skill}
                     name={skill}
+                    colorHex={colorHex}
                     colorBg={colorBg}
                     colorBorder={colorBorder}
                     colorText={colorText}

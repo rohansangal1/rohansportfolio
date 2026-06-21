@@ -88,8 +88,10 @@ export default function Hero() {
       <div className="absolute inset-0 bg-dot-grid pointer-events-none" />
 
       {/* Background: glowing orbs */}
-      <div
+      <motion.div
         className="absolute pointer-events-none"
+        animate={{ x: [0, 30, 0], y: [0, -25, 0] }}
+        transition={{ duration: 18, repeat: Infinity, ease: 'easeInOut' }}
         style={{
           top: '15%',
           left: '10%',
@@ -100,8 +102,10 @@ export default function Hero() {
           filter: 'blur(40px)',
         }}
       />
-      <div
+      <motion.div
         className="absolute pointer-events-none"
+        animate={{ x: [0, -25, 0], y: [0, 30, 0] }}
+        transition={{ duration: 22, repeat: Infinity, ease: 'easeInOut' }}
         style={{
           bottom: '15%',
           right: '8%',
@@ -143,6 +147,14 @@ export default function Hero() {
             <TypewriterRole />
           </p>
         </motion.div>
+
+        {/* Subheadline */}
+        <motion.p
+          variants={itemVariants}
+          className="text-slate-400 text-base sm:text-lg max-w-xl mx-auto leading-relaxed mb-10 text-balance"
+        >
+          I build software at the intersection of full-stack engineering and machine learning.
+        </motion.p>
 
         {/* CTA buttons */}
         <motion.div

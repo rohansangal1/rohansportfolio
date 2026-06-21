@@ -39,6 +39,7 @@ export default function Education() {
                 <img
                   src="/terps.jpg"
                   alt="University of Maryland Testudo mascot"
+                  loading="lazy"
                   className="w-9 h-9 object-contain"
                 />
               </div>
@@ -105,6 +106,7 @@ export default function Education() {
                 <img
                   src="/ScotchPlainsFanwoodHS.png"
                   alt="Scotch Plains-Fanwood High School Raiders logo"
+                  loading="lazy"
                   className="w-9 h-9 object-contain"
                 />
               </div>

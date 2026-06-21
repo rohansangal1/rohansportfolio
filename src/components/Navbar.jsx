@@ -5,6 +5,7 @@ import { Menu, X, FileText } from 'lucide-react'
 const NAV_LINKS = [
   { label: 'About', href: '#about' },
   { label: 'Experience', href: '#experience' },
+  { label: 'Projects', href: '#projects' },
   { label: 'Skills', href: '#skills' },
   { label: 'Education', href: '#education' },
   { label: 'Contact', href: '#contact' },
@@ -74,13 +75,15 @@ export default function Navbar() {
                 }`}
               >
                 {label}
-                <span
-                  className={`absolute bottom-1 left-4 right-4 h-px rounded-full transition-all duration-300 ${
-                    isActive
-                      ? 'bg-cyan-400 opacity-100'
-                      : 'bg-cyan-400 opacity-0 group-hover:opacity-40'
-                  }`}
-                />
+                {isActive ? (
+                  <motion.span
+                    layoutId="nav-underline"
+                    className="absolute bottom-1 left-4 right-4 h-px rounded-full bg-cyan-400"
+                    transition={{ type: 'spring', stiffness: 380, damping: 30 }}
+                  />
+                ) : (
+                  <span className="absolute bottom-1 left-4 right-4 h-px rounded-full bg-cyan-400 opacity-0 group-hover:opacity-40 transition-opacity duration-300" />
+                )}
               </a>
             )
           })}

@@ -30,7 +30,12 @@ function SectionHeading({ index, title, inView }) {
     >
       <span className="font-mono text-cyan-400 text-sm">{index}.</span>
       <h2 className="text-3xl font-bold text-slate-100">{title}</h2>
-      <div className="flex-1 h-px bg-white/[0.06]" />
+      <motion.div
+        initial={{ scaleX: 0 }}
+        animate={inView ? { scaleX: 1 } : {}}
+        transition={{ duration: 0.7, delay: 0.2, ease: 'easeOut' }}
+        className="flex-1 h-px bg-white/[0.06] origin-left"
+      />
     </motion.div>
   )
 }
@@ -62,16 +67,8 @@ export default function About() {
               , studying Computer Science on the Machine Learning specialization track.
             </p>
             <p>
-              My work sits at the intersection of software engineering and AI. I'm drawn to
-              problems where well-crafted code and intelligent systems can produce real-world
-              impact — whether that's predicting crime patterns across a city's geospatial data,
-              extracting structured information from raw images, or building a product people
-              actually use.
-            </p>
-            <p>
-              I've had the chance to intern across diverse domains — civic-tech AI, computer
-              vision, and full-stack web development — and each role has reinforced a core belief:
-              the best engineers think in systems, not just implementations.
+              I want to keep learning and building — picking up new tools, taking on
+              harder problems, and turning ideas into things people can actually use.
             </p>
             <p className="text-slate-500 text-sm font-mono border-l-2 border-cyan-400/30 pl-4">
               Currently: deepening ML theory while shipping real projects.
