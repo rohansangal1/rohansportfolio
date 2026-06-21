@@ -1,6 +1,6 @@
 import { useRef } from 'react'
 import { motion, useInView } from 'framer-motion'
-import { GraduationCap, BookOpen, Star } from 'lucide-react'
+import { BookOpen, Star } from 'lucide-react'
 import { SectionHeading } from './About'
 
 const COURSES = [
@@ -35,8 +35,12 @@ export default function Education() {
 
             {/* Header */}
             <div className="flex items-start gap-4 mb-5">
-              <div className="p-2.5 rounded-xl bg-cyan-400/10 text-cyan-400 flex-shrink-0 mt-0.5">
-                <GraduationCap size={20} />
+              <div className="p-1.5 rounded-xl bg-white flex-shrink-0 mt-0.5 ring-1 ring-white/10 shadow-sm">
+                <img
+                  src="/terps.jpg"
+                  alt="University of Maryland Testudo mascot"
+                  className="w-9 h-9 object-contain"
+                />
               </div>
               <div>
                 <h3 className="text-lg font-bold text-slate-100 leading-tight">
@@ -97,8 +101,12 @@ export default function Education() {
             className="group p-7 rounded-2xl border border-white/[0.06] bg-white/[0.02] hover:border-white/[0.1] hover:bg-white/[0.035] transition-all duration-300"
           >
             <div className="flex items-start gap-4 mb-5">
-              <div className="p-2.5 rounded-xl bg-violet-400/10 text-violet-400 flex-shrink-0 mt-0.5">
-                <Star size={20} />
+              <div className="p-1.5 rounded-xl bg-violet-400/10 flex-shrink-0 mt-0.5 ring-1 ring-white/10">
+                <img
+                  src="/ScotchPlainsFanwoodHS.png"
+                  alt="Scotch Plains-Fanwood High School Raiders logo"
+                  className="w-9 h-9 object-contain"
+                />
               </div>
               <div>
                 <h3 className="text-lg font-bold text-slate-100 leading-tight">

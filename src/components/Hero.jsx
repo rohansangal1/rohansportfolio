@@ -144,16 +144,6 @@ export default function Hero() {
           </p>
         </motion.div>
 
-        {/* Intro paragraph */}
-        <motion.p
-          variants={itemVariants}
-          className="text-slate-400 text-base sm:text-lg max-w-2xl mx-auto leading-relaxed mb-10 text-balance"
-        >
-          I build intelligent software — from ML pipelines and computer vision systems to
-          full-stack web applications. Driven by curiosity and a belief that the best
-          engineering is indistinguishable from craft.
-        </motion.p>
-
         {/* CTA buttons */}
         <motion.div
           variants={itemVariants}
