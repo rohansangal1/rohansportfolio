@@ -6,7 +6,7 @@ const EXPERIENCES = [
   {
     company: 'DeepInsights AI · Zeplyn AI',
     role: 'Software Engineer Intern',
-    period: 'Jun 2026 – Aug 2026',
+    period: 'Jun 2026 –',
     type: 'AI · Full-Stack',
     dotColor: '#818cf8',
     typeBg: 'rgba(129,140,248,0.08)',
@@ -14,9 +14,10 @@ const EXPERIENCES = [
     typeText: '#a5b4fc',
     tech: ['React', 'TypeScript', 'Python', 'Playwright', 'Docker'],
     points: [
-      'Built an automated visual-regression pipeline: established a screenshot-capture convention across Playwright test runs and wrote a Python script that diffs current vs. prior run screenshots and emits a report to stdout.',
-      'Replaced a previously manual review process by feeding diff reports into the system knowledge base, streamlining how product updates and new features are surfaced for sales, marketing, and demos.',
-      'Contributed across the stack — translating mockups into responsive React/TypeScript components and exploring Python/Django server-side logic — while participating in Git/GitHub branching, code review, and deployment workflows.',
+      'Building an automated visual-regression pipeline: establishing a screenshot-capture convention across Playwright test runs and writing a Python script that diffs current vs. prior run screenshots and emits a report to stdout.',
+      'Replacing a previously manual review process by feeding diff reports into the system knowledge base, streamlining how product updates and new features are surfaced for sales, marketing, and demos.',
+      'Contributing across the stack — translating mockups into responsive React/TypeScript components and exploring Python/Django server-side logic, code reviews, and deployment workflows.',
+      'Working through Jira tickets to plan, track, and deliver tasks across sprints.',
     ],
   },
   {
