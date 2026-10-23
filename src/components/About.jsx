@@ -1,107 +1,36 @@
-import { useRef } from 'react'
-import { motion, useInView } from 'framer-motion'
-import { Code2, Brain, Layers } from 'lucide-react'
-
-const PILLARS = [
-  {
-    icon: Code2,
-    title: 'Software Engineering',
-    desc: 'Building systems that work — from responsive UIs to backend pipelines, with attention to quality and craft.',
-  },
-  {
-    icon: Brain,
-    title: 'Machine Learning',
-    desc: 'Designing and training models for real problems: computer vision, geospatial prediction, medical imaging.',
-  },
-  {
-    icon: Layers,
-    title: 'End-to-End Thinking',
-    desc: 'From raw datasets to deployed products — I care about the full picture, not just my slice of it.',
-  },
-]
-
-function SectionHeading({ index, title, inView }) {
-  return (
-    <motion.div
-      initial={{ opacity: 0, y: 20 }}
-      animate={inView ? { opacity: 1, y: 0 } : {}}
-      transition={{ duration: 0.5 }}
-      className="flex items-center gap-4 mb-14"
-    >
-      <span className="font-mono text-cyan-400 text-sm">{index}.</span>
-      <h2 className="text-3xl font-bold text-slate-100">{title}</h2>
-      <motion.div
-        initial={{ scaleX: 0 }}
-        animate={inView ? { scaleX: 1 } : {}}
-        transition={{ duration: 0.7, delay: 0.2, ease: 'easeOut' }}
-        className="flex-1 h-px bg-white/[0.06] origin-left"
-      />
-    </motion.div>
-  )
-}
-
-export { SectionHeading }
+import SectionHeading from './ui/SectionHeading'
 
 export default function About() {
-  const ref = useRef(null)
-  const inView = useInView(ref, { once: true, margin: '-100px' })
-
   return (
-    <section id="about" className="relative py-28 px-6">
-      <div className="max-w-5xl mx-auto" ref={ref}>
-        <SectionHeading index="01" title="About" inView={inView} />
+    <section id="about" className="relative py-24 px-6 bg-black">
+      <div className="max-w-6xl mx-auto">
+        <SectionHeading eyebrow="Who I am" title="About Me" />
 
-        <div className="grid lg:grid-cols-2 gap-14 items-start">
-          {/* Narrative */}
-          <motion.div
-            initial={{ opacity: 0, x: -24 }}
-            animate={inView ? { opacity: 1, x: 0 } : {}}
-            transition={{ duration: 0.6, delay: 0.1 }}
-            className="space-y-5 text-slate-400 leading-relaxed"
-          >
-            <p className="text-lg text-slate-300 leading-relaxed">
+        <div className="grid lg:grid-cols-[1.3fr_1fr] gap-10 lg:gap-16 items-start">
+          <div className="space-y-5 text-neutral-400 leading-relaxed">
+            <p className="text-xl text-neutral-200 leading-relaxed">
               I'm a sophomore at the{' '}
-              <span className="text-cyan-400 font-medium">
-                University of Maryland, College Park
-              </span>
-              , studying Computer Science on the Machine Learning specialization track.
+              <span className="text-white font-semibold">University of Maryland, College Park</span>,
+              studying Computer Science on the Machine Learning track.
             </p>
             <p>
-              I want to keep learning and building — picking up new tools, taking on
-              harder problems, and turning ideas into things people can actually use.
+              I've shipped LLM-powered features at an AI startup, built a launch site that brought in
+              150+ sign-ups, and trained models on everything from crime data to MRI scans. I like
+              picking up new tools, taking on harder problems, and turning ideas into things people
+              actually use.
             </p>
-            <p className="text-slate-500 text-sm font-mono border-l-2 border-cyan-400/30 pl-4">
-              Currently: deepening ML theory while shipping real projects.
-            </p>
-          </motion.div>
+          </div>
 
-          {/* Cards */}
-          <motion.div
-            initial={{ opacity: 0, x: 24 }}
-            animate={inView ? { opacity: 1, x: 0 } : {}}
-            transition={{ duration: 0.6, delay: 0.2 }}
-            className="space-y-4"
-          >
-            {PILLARS.map(({ icon: Icon, title, desc }, i) => (
-              <motion.div
-                key={title}
-                initial={{ opacity: 0, y: 20 }}
-                animate={inView ? { opacity: 1, y: 0 } : {}}
-                transition={{ duration: 0.5, delay: 0.3 + i * 0.08 }}
-                className="group p-5 rounded-xl border border-white/[0.07] bg-white/[0.02] hover:bg-white/[0.045] hover:border-white/[0.12] transition-all duration-300 cursor-default"
-              >
-                <div className="flex items-start gap-4">
-                  <div className="flex-shrink-0 p-2.5 rounded-lg bg-cyan-400/10 text-cyan-400 group-hover:bg-cyan-400/15 transition-colors">
-                    <Icon size={18} />
-                  </div>
-                  <div>
-                    <h3 className="font-semibold text-slate-200 mb-1 text-sm">{title}</h3>
-                    <p className="text-sm text-slate-500 leading-relaxed">{desc}</p>
-                  </div>
-                </div>
-              </motion.div>
-            ))}
-          </motion.div>
+          {/* CUSTOMIZE: edit this paragraph to change the interests blurb */}
+          <div className="border-l-2 border-brand-light pl-6">
+            <h3 className="text-xs font-semibold uppercase tracking-[0.3em] text-brand-text mb-3">
+              Outside of tech
+            </h3>
+            <p className="text-neutral-300 leading-relaxed">
+              When I'm not coding, I'm usually on the court for pickup basketball, in the gym working
+              out, or playing FIFA and NBA 2K with friends.
+            </p>
+          </div>
         </div>
       </div>
     </section>

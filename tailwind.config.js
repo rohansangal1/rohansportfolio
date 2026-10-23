@@ -6,23 +6,23 @@ export default {
   ],
   theme: {
     extend: {
+      colors: {
+        // Navy palette: DEFAULT/light/dark for fills, `text` for accents on black
+        brand: {
+          DEFAULT: '#1e3a8a',
+          light: '#2b4fb5',
+          dark: '#14275e',
+          text: '#7b9cff',
+        },
+        surface: {
+          DEFAULT: '#141414',
+          raised: '#1c1c1c',
+          high: '#262626',
+        },
+      },
       fontFamily: {
-        sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
-        mono: ['JetBrains Mono', 'Fira Code', 'Consolas', 'monospace'],
-      },
-      animation: {
-        'float': 'float 6s ease-in-out infinite',
-        'blink': 'blink 1s step-end infinite',
-      },
-      keyframes: {
-        float: {
-          '0%, 100%': { transform: 'translateY(0px)' },
-          '50%': { transform: 'translateY(-10px)' },
-        },
-        blink: {
-          '0%, 100%': { opacity: '1' },
-          '50%': { opacity: '0' },
-        },
+        display: ['"Bebas Neue"', 'Impact', 'sans-serif'],
+        sans: ['Inter', '"Helvetica Neue"', 'Helvetica', 'Arial', 'sans-serif'],
       },
     },
   },
