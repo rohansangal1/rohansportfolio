@@ -8,7 +8,6 @@ const NAV_LINKS = [
   { label: 'Projects', href: '#projects' },
   { label: 'Skills', href: '#skills' },
   { label: 'Education', href: '#education' },
-  { label: 'Contact', href: '#contact' },
 ]
 
 export default function Navbar() {
@@ -38,22 +37,15 @@ export default function Navbar() {
   }, [])
 
   return (
-    <motion.header
-      initial={{ y: -80, opacity: 0 }}
-      animate={{ y: 0, opacity: 1 }}
-      transition={{ duration: 0.6, ease: [0.25, 0.46, 0.45, 0.94] }}
-      className={`fixed top-0 left-0 right-0 z-40 transition-all duration-300 ${
-        scrolled
-          ? 'bg-[#080c14]/85 backdrop-blur-xl border-b border-white/[0.06]'
-          : 'bg-transparent'
+    <header
+      className={`fixed top-0 left-0 right-0 z-40 transition-colors duration-500 ${
+        scrolled || menuOpen ? 'bg-black/85 backdrop-blur-xl border-b border-white/5' : 'bg-transparent'
       }`}
     >
-      <div className="max-w-6xl mx-auto px-6 h-20 flex items-center justify-between">
-        {/* Logo */}
+      <div className="max-w-6xl mx-auto px-6 h-[72px] flex items-center justify-between">
         <a
           href="#"
-          className="font-mono font-semibold text-lg tracking-tight transition-opacity hover:opacity-75"
-          style={{ color: '#22d3ee' }}
+          className="font-display text-brand-text text-4xl tracking-wider leading-none hover:scale-105 transition-transform"
           onClick={() => setMenuOpen(false)}
         >
           RS
@@ -62,27 +54,22 @@ export default function Navbar() {
         {/* Desktop nav */}
         <nav className="hidden md:flex items-center gap-1">
           {NAV_LINKS.map(({ label, href }) => {
-            const id = href.replace('#', '')
-            const isActive = activeSection === id
+            const isActive = activeSection === href.replace('#', '')
             return (
               <a
                 key={label}
                 href={href}
-                className={`relative px-4 py-2 text-sm font-medium rounded-md transition-all duration-200 group ${
-                  isActive
-                    ? 'text-cyan-400'
-                    : 'text-slate-400 hover:text-slate-100'
+                className={`relative px-3 py-2 text-sm transition-colors duration-200 ${
+                  isActive ? 'text-white font-semibold' : 'text-neutral-400 hover:text-neutral-200'
                 }`}
               >
                 {label}
-                {isActive ? (
+                {isActive && (
                   <motion.span
                     layoutId="nav-underline"
-                    className="absolute bottom-1 left-4 right-4 h-px rounded-full bg-cyan-400"
+                    className="absolute -bottom-0.5 left-3 right-3 h-[2px] bg-brand-text"
                     transition={{ type: 'spring', stiffness: 380, damping: 30 }}
                   />
-                ) : (
-                  <span className="absolute bottom-1 left-4 right-4 h-px rounded-full bg-cyan-400 opacity-0 group-hover:opacity-40 transition-opacity duration-300" />
                 )}
               </a>
             )
@@ -92,16 +79,16 @@ export default function Navbar() {
             href="/resume.pdf"
             target="_blank"
             rel="noopener noreferrer"
-            className="ml-3 inline-flex items-center gap-1.5 px-4 py-2 rounded-md text-sm font-medium border border-cyan-400/30 text-cyan-400 hover:bg-cyan-400/10 hover:border-cyan-400/50 transition-all duration-200"
+            className="ml-4 inline-flex items-center gap-1.5 px-4 py-1.5 rounded bg-brand text-white text-sm font-semibold hover:bg-brand-light transition-colors"
           >
-            <FileText size={13} />
+            <FileText size={14} />
             Resume
           </a>
         </nav>
 
         {/* Mobile toggle */}
         <button
-          className="md:hidden p-2 text-slate-400 hover:text-slate-100 transition-colors"
+          className="md:hidden p-2 text-neutral-300 hover:text-white transition-colors"
           onClick={() => setMenuOpen((v) => !v)}
           aria-label="Toggle navigation"
         >
@@ -118,7 +105,7 @@ export default function Navbar() {
             animate={{ opacity: 1, height: 'auto' }}
             exit={{ opacity: 0, height: 0 }}
             transition={{ duration: 0.25 }}
-            className="md:hidden overflow-hidden bg-[#0d1526]/95 backdrop-blur-xl border-b border-white/[0.06]"
+            className="md:hidden overflow-hidden bg-black border-b border-white/10"
           >
             <nav className="px-6 py-5 flex flex-col gap-1">
               {NAV_LINKS.map(({ label, href }) => (
@@ -126,7 +113,7 @@ export default function Navbar() {
                   key={label}
                   href={href}
                   onClick={() => setMenuOpen(false)}
-                  className="py-2.5 px-3 rounded-md text-slate-300 hover:text-cyan-400 hover:bg-cyan-400/5 font-medium transition-all duration-150"
+                  className="py-2.5 px-3 rounded text-neutral-300 hover:text-white hover:bg-white/5 font-medium transition-colors"
                 >
                   {label}
                 </a>
@@ -135,7 +122,7 @@ export default function Navbar() {
                 href="/resume.pdf"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="mt-3 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-md text-sm font-medium border border-cyan-400/30 text-cyan-400 hover:bg-cyan-400/10 transition-all duration-200"
+                className="mt-3 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded bg-brand text-white text-sm font-semibold"
               >
                 <FileText size={14} />
                 Download Resume
@@ -144,6 +131,6 @@ export default function Navbar() {
           </motion.div>
         )}
       </AnimatePresence>
-    </motion.header>
+    </header>
   )
 }

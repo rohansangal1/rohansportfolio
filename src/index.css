@@ -9,14 +9,13 @@
 }
 
 html {
-  scroll-behavior: smooth;
-  scroll-padding-top: 80px;
+  scroll-padding-top: 72px;
 }
 
 body {
-  background-color: #080c14;
-  color: #f1f5f9;
-  font-family: 'Inter', system-ui, sans-serif;
+  background-color: #000;
+  color: #e5e5e5;
+  font-family: 'Inter', 'Helvetica Neue', Helvetica, Arial, sans-serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   overflow-x: hidden;
@@ -24,42 +23,52 @@ body {
 
 /* Custom scrollbar */
 ::-webkit-scrollbar {
-  width: 5px;
+  width: 6px;
 }
 ::-webkit-scrollbar-track {
-  background: #080c14;
+  background: #000;
 }
 ::-webkit-scrollbar-thumb {
-  background: rgba(34, 211, 238, 0.25);
+  background: #333;
   border-radius: 4px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: rgba(34, 211, 238, 0.45);
+  background: #1e3a8a;
 }
 
 /* Selection */
 ::selection {
-  background: rgba(34, 211, 238, 0.2);
-  color: #22d3ee;
+  background: rgba(43, 79, 181, 0.45);
+  color: #fff;
 }
 
-/* Dot grid background pattern */
-.bg-dot-grid {
-  background-image: radial-gradient(circle, rgba(148, 163, 184, 0.07) 1px, transparent 1px);
-  background-size: 28px 28px;
+/* Soft navy glow used on the hero name */
+.text-glow {
+  text-shadow: 0 0 40px rgba(43, 79, 181, 0.55);
 }
 
-/* Gradient text */
-.gradient-text {
-  background: linear-gradient(135deg, #22d3ee 0%, #a78bfa 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
+/* Vignette that fades the 3D hero into the page */
+.hero-vignette {
+  background:
+    linear-gradient(to bottom, rgba(0, 0, 0, 0.55) 0%, transparent 25%, transparent 65%, #000 100%),
+    radial-gradient(ellipse at center, transparent 30%, rgba(0, 0, 0, 0.75) 100%);
+}
+
+/* Experience carousel autoplay timer */
+@keyframes progress {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
 }
 
 @layer utilities {
   .text-balance {
     text-wrap: balance;
+  }
+  .preserve-3d {
+    transform-style: preserve-3d;
+  }
+  .backface-hidden {
+    backface-visibility: hidden;
   }
 }
 
@@ -71,6 +80,5 @@ body {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
-    scroll-behavior: auto !important;
   }
 }

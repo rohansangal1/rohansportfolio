@@ -1,192 +1,492 @@
-import { useRef } from 'react'
-import { motion, useInView } from 'framer-motion'
-import { SectionHeading } from './About'
+import { useCallback, useEffect, useRef, useState } from 'react'
+import { createPortal } from 'react-dom'
+import { motion, AnimatePresence, useInView, useReducedMotion } from 'framer-motion'
+import { ChevronLeft, ChevronRight, LayoutGrid, GalleryHorizontal, MapPin, Pause, Play, Maximize2, X, ExternalLink } from 'lucide-react'
+import SectionHeading from './ui/SectionHeading'
+import { RevealWords } from './ui/AnimatedText'
 
+const AUTOPLAY_MS = 7000
+
+// CUSTOMIZE: `website` is a full URL (e.g. 'https://example.com'). `logo` is a path to an
+// image in /public (e.g. '/logos/zeplyn.png'). Leave either empty to hide it; cards
+// without a logo show the company's initials instead.
 const EXPERIENCES = [
   {
-    company: 'DeepInsights AI · Zeplyn AI',
+    company: 'Zeplyn AI',
     role: 'Software Engineer Intern',
-    period: 'Jun 2026 –',
+    period: 'Jun 2026 – Aug 2026',
+    location: 'New York City, NY',
     type: 'AI · Full-Stack',
-    dotColor: '#818cf8',
-    typeBg: 'rgba(129,140,248,0.08)',
-    typeBorder: 'rgba(129,140,248,0.2)',
-    typeText: '#a5b4fc',
-    tech: ['React', 'TypeScript', 'Python', 'Playwright', 'Docker'],
+    accent: '#4f7bff',
+    website: '',
+    logo: '',
+    tech: ['Python', 'Django', 'React', 'TypeScript', 'Playwright', 'GitHub Actions', 'LLMs'],
     points: [
-      'Building an automated visual-regression pipeline: establishing a screenshot-capture convention across Playwright test runs and writing a Python script that diffs current vs. prior run screenshots and emits a report to stdout.',
-      'Replacing a previously manual review process by feeding diff reports into the system knowledge base, streamlining how product updates and new features are surfaced for sales, marketing, and demos.',
-      'Contributing across the stack — translating mockups into responsive React/TypeScript components and exploring Python/Django server-side logic, code reviews, and deployment workflows.',
-      'Working through Jira tickets to plan, track, and deliver tasks across sprints.',
+      'Developed an automated LLM pipeline leveraging Playwright test screenshots to keep the internal knowledge base synced with product changes via GitHub Actions, cutting weekly newsletter drafting time 25–50% for marketing.',
+      'Shipped client-requested full-stack features including meeting reprocessing to support changing meeting types for the AI Meeting Assistant across wealth management firms, using Python, Django, React, and TypeScript.',
+      'Built LLM tools extending the AI chatbot, including on-demand Excel generation that exports any user-requested data as downloadable .xlsx files, and page-aware chat suggestions tailored to the client and meeting views.',
     ],
   },
   {
     company: 'Runnon',
-    role: 'Web Development Intern',
+    renamed: 'now ALLEYKAT',
+    role: 'Software Engineer Intern',
     period: 'Jun 2025 – Sep 2025',
-    type: 'Startup · Web Dev',
-    dotColor: '#22d3ee',
-    typeBg: 'rgba(34,211,238,0.08)',
-    typeBorder: 'rgba(34,211,238,0.2)',
-    typeText: '#67e8f9',
+    location: 'New York City, NY',
+    type: 'Startup · Web',
+    accent: '#f59e0b',
+    website: '',
+    logo: '',
     tech: ['React.js', 'Tailwind CSS', 'Node.js'],
     points: [
-      'Collaborated directly with startup founders to build the company website from the ground up, shaping core user-facing functionality from day one.',
-      'Implemented responsive interface elements and cross-device usability improvements for both desktop and mobile experiences.',
-      'Delivered production-ready features using a modern web stack across the full front-to-back development cycle.',
+      'Collaborated with startup founders to build the landing page and product feature pages for Runnon’s August 2025 launch of its GPS-timed racing app for run clubs and communities, driving 150+ user sign-ups in the first month.',
+      'Implemented responsive interface elements and usability improvements across desktop and mobile views using React.js, Tailwind CSS, and Node.js, optimizing landing-page images to preserve load speed across screen sizes.',
     ],
   },
   {
     company: 'Gardian AI · Sciframe IO',
     role: 'Software Engineer Intern',
     period: 'Jul 2024 – Sep 2024',
-    type: 'AI · Civic Tech',
-    dotColor: '#a78bfa',
-    typeBg: 'rgba(167,139,250,0.08)',
-    typeBorder: 'rgba(167,139,250,0.2)',
-    typeText: '#c4b5fd',
-    tech: ['Python', 'GeoPandas', 'Shapely', 'Scikit-learn'],
+    location: 'Austin, TX',
+    type: 'ML · Civic Tech',
+    accent: '#a855f7',
+    website: '',
+    logo: '',
+    tech: ['Python', 'GeoPandas', 'Shapely', 'Matplotlib', 'Seaborn', 'Scikit-learn'],
     points: [
-      'Processed and analyzed large-scale crime, census, and geospatial datasets using GeoPandas and Shapely for spatial intelligence workflows.',
-      'Built a Python ML pipeline to model and predict crime flow patterns across Philadelphia GEOIDs using regression-based approaches.',
-      'Performed correlation and feature relationship analysis using statistical graphing and visualization techniques to surface actionable insights.',
+      'Processed 10+ years of Philadelphia Police and U.S. Census ACS data across 1,300+ block groups using GeoPandas and Shapely, running correlation analysis with Matplotlib and Seaborn to select features for crime-risk forecasting.',
+      'Built an ML pipeline using regression models on thousands of records to predict crime across Philadelphia GEOIDs.',
     ],
   },
   {
     company: 'Voxomos Systems',
     role: 'Software Engineer Intern',
     period: 'Jun 2023 – Sep 2023',
+    location: 'Uttar Pradesh, India',
     type: 'Computer Vision',
-    dotColor: '#34d399',
-    typeBg: 'rgba(52,211,153,0.08)',
-    typeBorder: 'rgba(52,211,153,0.2)',
-    typeText: '#6ee7b7',
-    tech: ['Python', 'OpenCV', 'Google Cloud Vision', 'Transformers'],
+    accent: '#22c55e',
+    website: '',
+    logo: '',
+    tech: ['Python', 'OpenCV', 'Google Cloud Vision', 'pytesseract', 'Transformers'],
     points: [
-      'Designed and implemented a computer vision OCR pipeline to extract structured text and tabular data from raw images at scale.',
-      'Integrated Google Cloud Vision API alongside transformer-based OCR models to achieve high-accuracy text recognition.',
-      'Developed automated table-to-CSV conversion algorithms that significantly reduced manual data entry time per dataset.',
+      'Designed and implemented a computer vision OCR pipeline in Python and OpenCV to extract text and tables from 1,000+ scanned reports and forms, applying denoising, deskewing, and table-cell detection to handle noisy scans.',
+      'Integrated Google Cloud Vision API and transformer-based OCR models into the pipeline, using Cloud Vision and pytesseract for printed text and transformers fine-tuned on the IAM handwriting dataset for handwritten forms.',
+      'Developed automated table-to-CSV conversion algorithms that mapped OCR text into rows and columns using grids built from detected table lines, reducing manual data entry by 3–5 hours per dataset for the internal team.',
     ],
   },
   {
     company: 'Inspirit AI',
     role: 'Student Researcher & AI Ambassador',
     period: 'Jun 2022 – May 2023',
+    location: 'Palo Alto, CA',
     type: 'Research · ML',
-    dotColor: '#f87171',
-    typeBg: 'rgba(248,113,113,0.08)',
-    typeBorder: 'rgba(248,113,113,0.2)',
-    typeText: '#fca5a5',
-    tech: ['TensorFlow', 'Keras', 'Neural Networks', 'Medical Imaging'],
+    accent: '#3b82f6',
+    website: '',
+    logo: '',
+    tech: ['TensorFlow', 'Keras', 'VGG16', 'MobileNet', 'Transfer Learning'],
     points: [
-      'Explored core ML fundamentals — Linear Regression, Logistic Regression, KNN, Neural Networks, and language models — through structured research.',
-      'Co-developed a skin cancer detection classifier using neural networks trained on curated medical image datasets.',
-      'Independently built and trained an MRI brain tumor classifier achieving 98.2% accuracy, and authored a research paper documenting the full experimental design and results.',
+      'Co-developed a VGG16 transfer learning classifier to identify types of skin lesions from dermoscopic images.',
+      'Trained a MobileNet transfer learning classifier to identify glioma, meningioma, and pituitary tumors across 7,000+ MRI scans with 98.2% accuracy; authored a research paper documenting the experimental design and results.',
     ],
   },
 ]
 
-function ExperienceCard({ exp, index }) {
-  const ref = useRef(null)
-  const inView = useInView(ref, { once: true, margin: '-60px' })
+const COUNT = EXPERIENCES.length
 
+function CompanyMark({ exp, size = 'md' }) {
+  const dims = size === 'lg' ? 'w-16 h-16 text-xl' : 'w-12 h-12 text-base'
+  if (exp.logo) {
+    return (
+      <div className={`${dims} flex-shrink-0 rounded-md bg-white p-1.5 flex items-center justify-center`}>
+        <img src={exp.logo} alt={`${exp.company} logo`} className="max-w-full max-h-full object-contain" />
+      </div>
+    )
+  }
+  const initials = exp.company
+    .split(/[\s·]+/)
+    .filter(Boolean)
+    .slice(0, 2)
+    .map((w) => w[0])
+    .join('')
   return (
-    <motion.div
-      ref={ref}
-      initial={{ opacity: 0, x: -20 }}
-      animate={inView ? { opacity: 1, x: 0 } : {}}
-      transition={{ duration: 0.5, delay: Math.min(index * 0.05, 0.2) }}
-      className="group p-6 rounded-xl border border-white/[0.07] bg-white/[0.02] hover:bg-white/[0.045] hover:border-white/[0.12] transition-all duration-300 hover:-translate-y-0.5"
+    <div
+      className={`${dims} flex-shrink-0 rounded-md flex items-center justify-center font-display tracking-wider`}
+      style={{ background: `${exp.accent}26`, color: exp.accent, border: `1px solid ${exp.accent}55` }}
+      aria-hidden="true"
     >
-      {/* Header */}
-      <div className="flex flex-wrap items-start justify-between gap-3 mb-4">
-        <div>
-          <div className="mb-1.5">
-            <span
-              className="text-xs font-mono font-medium px-2.5 py-1 rounded-full border"
-              style={{
-                background: exp.typeBg,
-                borderColor: exp.typeBorder,
-                color: exp.typeText,
-              }}
-            >
-              {exp.type}
-            </span>
-          </div>
-          <h3 className="text-lg font-bold text-slate-100 leading-tight">{exp.company}</h3>
-          <p className="text-slate-400 text-sm mt-0.5">{exp.role}</p>
-        </div>
-        <span className="font-mono text-xs text-slate-500 whitespace-nowrap pt-1.5">
-          {exp.period}
-        </span>
-      </div>
+      {initials}
+    </div>
+  )
+}
 
-      {/* Points */}
-      <ul className="space-y-2.5 mb-5">
-        {exp.points.map((point, i) => (
-          <li key={i} className="flex items-start gap-3 text-sm text-slate-400 leading-relaxed">
-            <span
-              className="mt-[7px] w-1 h-1 rounded-full flex-shrink-0"
-              style={{ background: exp.dotColor }}
-            />
-            {point}
-          </li>
-        ))}
-      </ul>
-
-      {/* Tech tags */}
-      <div className="flex flex-wrap gap-2">
-        {exp.tech.map((t) => (
+function ExperienceCard({ exp, animateText = false, expanded = false }) {
+  return (
+    <article className="group relative h-full rounded-md bg-surface border border-white/5 overflow-hidden">
+      <div className="absolute left-0 top-0 bottom-0 w-1" style={{ background: exp.accent }} />
+      <div className={expanded ? 'p-7 sm:p-10 pl-8 sm:pl-12' : 'p-6 sm:p-8 pl-7 sm:pl-10'}>
+        <div className="flex flex-wrap items-center justify-between gap-3 mb-4">
           <span
-            key={t}
-            className="text-xs px-2.5 py-1 rounded-md border border-white/[0.07] bg-white/[0.04] text-slate-500 font-mono"
+            className="text-[11px] font-bold uppercase tracking-[0.2em] px-2 py-1 rounded-sm"
+            style={{ background: `${exp.accent}22`, color: exp.accent }}
           >
-            {t}
+            {exp.type}
           </span>
-        ))}
+          <span className="flex items-center gap-3 text-sm font-medium text-neutral-400">
+            {exp.period}
+            {!expanded && (
+              <Maximize2
+                size={15}
+                className="text-neutral-600 group-hover:text-white transition-colors"
+                aria-hidden="true"
+              />
+            )}
+          </span>
+        </div>
+
+        <div className="flex items-center gap-4">
+          <CompanyMark exp={exp} size={expanded ? 'lg' : 'md'} />
+          <div className="min-w-0">
+            <h3
+              className={`font-display tracking-wide text-white leading-none ${
+                expanded ? 'text-5xl sm:text-6xl' : 'text-4xl sm:text-5xl'
+              }`}
+            >
+              {animateText ? <RevealWords text={exp.company} stagger={0.08} /> : exp.company}
+              {exp.renamed && (
+                <span className="ml-2 align-middle font-sans text-base sm:text-lg font-semibold tracking-normal text-neutral-400">
+                  ({exp.renamed})
+                </span>
+              )}
+            </h3>
+            <p className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm">
+              <span className="font-semibold text-neutral-200">{exp.role}</span>
+              <span className="inline-flex items-center gap-1 text-neutral-500">
+                <MapPin size={13} />
+                {exp.location}
+              </span>
+            </p>
+          </div>
+        </div>
+
+        <ul className={`mt-6 ${expanded ? 'space-y-4' : 'space-y-3'}`}>
+          {exp.points.map((point, i) => (
+            <li
+              key={i}
+              className={`flex items-start gap-3 text-neutral-300 leading-relaxed ${expanded ? 'text-base sm:text-lg' : 'text-[15px]'}`}
+            >
+              <span
+                className={`${expanded ? 'mt-[11px]' : 'mt-[9px]'} w-1.5 h-1.5 rounded-full flex-shrink-0`}
+                style={{ background: exp.accent }}
+              />
+              {animateText ? <RevealWords text={point} delay={0.25 + i * 0.25} stagger={0.012} /> : point}
+            </li>
+          ))}
+        </ul>
+
+        <div className="mt-6 flex flex-wrap gap-2">
+          {exp.tech.map((t) => (
+            <span key={t} className="text-xs px-2.5 py-1 rounded-sm bg-white/5 text-neutral-400">
+              {t}
+            </span>
+          ))}
+        </div>
+
+        {expanded && exp.website && (
+          <a
+            href={exp.website}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="mt-8 inline-flex items-center gap-2 px-4 py-2 rounded-md text-sm font-semibold text-white transition-opacity hover:opacity-80"
+            style={{ background: exp.accent }}
+          >
+            Visit {exp.company.split(' · ')[0]}
+            <ExternalLink size={14} />
+          </a>
+        )}
       </div>
-    </motion.div>
+    </article>
+  )
+}
+
+function ExperienceModal({ index, onClose, onNavigate }) {
+  const exp = EXPERIENCES[index]
+
+  useEffect(() => {
+    const onKey = (e) => {
+      if (e.key === 'Escape') onClose()
+      if (e.key === 'ArrowRight') onNavigate(1)
+      if (e.key === 'ArrowLeft') onNavigate(-1)
+    }
+    window.addEventListener('keydown', onKey)
+    const { overflow } = document.body.style
+    document.body.style.overflow = 'hidden'
+    return () => {
+      window.removeEventListener('keydown', onKey)
+      document.body.style.overflow = overflow
+    }
+  }, [onClose, onNavigate])
+
+  return createPortal(
+    <motion.div
+      className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-8 bg-black/80 backdrop-blur-md"
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
+      exit={{ opacity: 0 }}
+      onClick={onClose}
+      role="dialog"
+      aria-modal="true"
+      aria-label={`${exp.company} details`}
+      style={{ perspective: 1600 }}
+    >
+      <motion.div
+        key={index}
+        initial={{ opacity: 0, scale: 0.88, rotateX: 10, y: 30 }}
+        animate={{ opacity: 1, scale: 1, rotateX: 0, y: 0 }}
+        exit={{ opacity: 0, scale: 0.92, y: 20 }}
+        transition={{ duration: 0.4, ease: [0.2, 0.8, 0.2, 1] }}
+        onClick={(e) => e.stopPropagation()}
+        className="relative w-full max-w-4xl max-h-full overflow-y-auto rounded-md shadow-2xl shadow-black"
+      >
+        <ExperienceCard exp={exp} expanded animateText />
+        <button
+          onClick={onClose}
+          aria-label="Close"
+          autoFocus
+          className="absolute top-3 right-3 p-2 rounded-full bg-black/60 text-neutral-300 hover:text-white hover:bg-black transition-colors"
+        >
+          <X size={18} />
+        </button>
+      </motion.div>
+
+      {/* Step through experiences without closing */}
+      <button
+        onClick={(e) => { e.stopPropagation(); onNavigate(-1) }}
+        aria-label="Previous experience"
+        className="absolute left-2 sm:left-6 top-1/2 -translate-y-1/2 p-3 rounded-full bg-white/10 text-white hover:bg-white/20 transition-colors"
+      >
+        <ChevronLeft size={20} />
+      </button>
+      <button
+        onClick={(e) => { e.stopPropagation(); onNavigate(1) }}
+        aria-label="Next experience"
+        className="absolute right-2 sm:right-6 top-1/2 -translate-y-1/2 p-3 rounded-full bg-white/10 text-white hover:bg-white/20 transition-colors"
+      >
+        <ChevronRight size={20} />
+      </button>
+    </motion.div>,
+    document.body
+  )
+}
+
+// Cards swing in like a revolving door in the direction of travel.
+const slideVariants = {
+  enter: (dir) => ({ rotateY: dir > 0 ? 70 : -70, x: dir > 0 ? '35%' : '-35%', opacity: 0, scale: 0.85 }),
+  center: { rotateY: 0, x: 0, opacity: 1, scale: 1, transition: { duration: 0.65, ease: [0.2, 0.8, 0.2, 1] } },
+  exit: (dir) => ({
+    rotateY: dir > 0 ? -70 : 70,
+    x: dir > 0 ? '-35%' : '35%',
+    opacity: 0,
+    scale: 0.85,
+    transition: { duration: 0.45, ease: [0.4, 0, 1, 1] },
+  }),
+}
+
+function ControlButton({ onClick, label, children }) {
+  return (
+    <button
+      onClick={onClick}
+      aria-label={label}
+      className="p-2.5 rounded-full border border-white/15 text-neutral-300 hover:text-white hover:border-white hover:bg-white/10 transition-colors"
+    >
+      {children}
+    </button>
   )
 }
 
 export default function Experience() {
-  const ref = useRef(null)
-  const inView = useInView(ref, { once: true, margin: '-100px' })
+  const [[index, direction], setSlide] = useState([0, 1])
+  const [hovered, setHovered] = useState(false)
+  const [userPaused, setUserPaused] = useState(false)
+  const [viewAll, setViewAll] = useState(false)
+  const [openIndex, setOpenIndex] = useState(null)
+  const reduceMotion = useReducedMotion()
+  const sectionRef = useRef(null)
+  const onScreen = useInView(sectionRef, { amount: 0.3 })
+
+  const autoplay = !viewAll && !reduceMotion
+  const paused = hovered || userPaused || !onScreen || openIndex !== null
+
+  const go = useCallback((step) => setSlide(([i]) => [(i + step + COUNT) % COUNT, step]), [])
+  const goTo = (target) => setSlide(([i]) => [target, target >= i ? 1 : -1])
+
+  const closeModal = useCallback(() => setOpenIndex(null), [])
+  const stepModal = useCallback((step) => setOpenIndex((i) => (i + step + COUNT) % COUNT), [])
+
+  const handleKeyDown = (e) => {
+    if (e.key === 'ArrowRight') go(1)
+    if (e.key === 'ArrowLeft') go(-1)
+    if (e.key === 'Enter') setOpenIndex(index)
+  }
 
   return (
-    <section id="experience" className="relative py-28 px-6 bg-white/[0.012]">
-      <div className="max-w-4xl mx-auto" ref={ref}>
-        <SectionHeading index="02" title="Experience" inView={inView} />
-
-        <div className="relative">
-          {/* Timeline vertical line */}
-          <div
-            className="absolute left-4 top-3 bottom-3 w-px"
-            style={{
-              background: 'linear-gradient(to bottom, rgba(34,211,238,0.3), rgba(167,139,250,0.15), rgba(34,211,238,0.05))',
-            }}
-          />
-
-          <div className="space-y-6">
-            {EXPERIENCES.map((exp, i) => (
-              <div key={exp.company} className="flex gap-8 relative">
-                {/* Dot */}
-                <div className="flex-shrink-0 flex flex-col items-center" style={{ width: '9px', marginTop: '30px' }}>
-                  <div
-                    className="w-[9px] h-[9px] rounded-full ring-4 ring-[#080c14] flex-shrink-0 relative z-10"
-                    style={{ background: exp.dotColor }}
-                  />
-                </div>
-
-                {/* Card */}
-                <div className="flex-1 min-w-0">
-                  <ExperienceCard exp={exp} index={i} />
-                </div>
-              </div>
-            ))}
+    <section id="experience" ref={sectionRef} className="relative py-24 px-6 bg-black">
+      <div className="max-w-6xl mx-auto">
+        <SectionHeading eyebrow="Where I've worked" title="Experience">
+          <div className="flex items-center gap-2">
+            {!viewAll && (
+              <>
+                <span className="mr-2 text-sm font-semibold tabular-nums text-neutral-400">
+                  <span className="text-white">{String(index + 1).padStart(2, '0')}</span> / {String(COUNT).padStart(2, '0')}
+                </span>
+                <ControlButton onClick={() => go(-1)} label="Previous experience">
+                  <ChevronLeft size={18} />
+                </ControlButton>
+                {autoplay && (
+                  <ControlButton
+                    onClick={() => setUserPaused((p) => !p)}
+                    label={userPaused ? 'Resume auto-rotate' : 'Pause auto-rotate'}
+                  >
+                    {userPaused ? <Play size={16} /> : <Pause size={16} />}
+                  </ControlButton>
+                )}
+                <ControlButton onClick={() => go(1)} label="Next experience">
+                  <ChevronRight size={18} />
+                </ControlButton>
+              </>
+            )}
+            <button
+              onClick={() => setViewAll((v) => !v)}
+              className="ml-2 inline-flex items-center gap-2 px-4 py-2 rounded bg-white/10 text-sm font-semibold text-white hover:bg-white/20 transition-colors"
+            >
+              {viewAll ? <GalleryHorizontal size={16} /> : <LayoutGrid size={16} />}
+              {viewAll ? 'Carousel' : 'View all'}
+            </button>
           </div>
-        </div>
+        </SectionHeading>
+
+        <AnimatePresence mode="wait" initial={false}>
+          {viewAll ? (
+            <motion.div
+              key="all"
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -20 }}
+              transition={{ duration: 0.35 }}
+              className="grid lg:grid-cols-2 gap-5"
+            >
+              {EXPERIENCES.map((exp, i) => (
+                <motion.div
+                  key={exp.company}
+                  role="button"
+                  tabIndex={0}
+                  aria-label={`Expand ${exp.company}`}
+                  onClick={() => setOpenIndex(i)}
+                  onKeyDown={(e) => e.key === 'Enter' && setOpenIndex(i)}
+                  whileHover={{ y: -4 }}
+                  className="cursor-pointer rounded-md outline-none focus-visible:ring-2 focus-visible:ring-brand-text/60"
+                >
+                  <ExperienceCard exp={exp} />
+                </motion.div>
+              ))}
+            </motion.div>
+          ) : (
+            <motion.div
+              key="carousel"
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.25 }}
+              role="region"
+              aria-roledescription="carousel"
+              aria-label="Work experience"
+              tabIndex={0}
+              onKeyDown={handleKeyDown}
+              onMouseEnter={() => setHovered(true)}
+              onMouseLeave={() => setHovered(false)}
+              className="outline-none focus-visible:ring-2 focus-visible:ring-brand-text/60 rounded-md"
+            >
+              {/* Cards share one grid cell so outgoing and incoming overlap; invisible
+                  copies of every card keep the height fixed to the tallest one. */}
+              <div className="grid" style={{ perspective: 1600 }}>
+                {EXPERIENCES.map((exp) => (
+                  <div key={exp.company} className="col-start-1 row-start-1 invisible" aria-hidden="true">
+                    <ExperienceCard exp={exp} />
+                  </div>
+                ))}
+                <AnimatePresence custom={direction} initial={false}>
+                  <motion.div
+                    key={index}
+                    custom={direction}
+                    variants={slideVariants}
+                    initial="enter"
+                    animate="center"
+                    exit="exit"
+                    drag="x"
+                    dragConstraints={{ left: 0, right: 0 }}
+                    dragElastic={0.25}
+                    onDragEnd={(_, info) => {
+                      if (info.offset.x < -80) go(1)
+                      else if (info.offset.x > 80) go(-1)
+                    }}
+                    // onTap only fires when the pointer didn't drag, so swipes don't open the modal
+                    onTap={() => setOpenIndex(index)}
+                    className="col-start-1 row-start-1 cursor-pointer"
+                    aria-live={paused || !autoplay ? 'polite' : 'off'}
+                  >
+                    <ExperienceCard exp={EXPERIENCES[index]} animateText />
+                  </motion.div>
+                </AnimatePresence>
+              </div>
+
+              {/* Company selector — doubles as the autoplay progress indicator */}
+              <div className="mt-6 grid grid-cols-2 sm:grid-cols-5 gap-3">
+                {EXPERIENCES.map((exp, i) => {
+                  const active = i === index
+                  return (
+                    <button
+                      key={exp.company}
+                      onClick={() => goTo(i)}
+                      aria-label={`Show ${exp.company}`}
+                      aria-current={active}
+                      className={`group text-left transition-opacity ${active ? 'opacity-100' : 'opacity-50 hover:opacity-90'}`}
+                    >
+                      <div className="h-1 rounded-full bg-white/15 overflow-hidden mb-2">
+                        {active && autoplay ? (
+                          <div
+                            key={index}
+                            className="h-full origin-left"
+                            style={{
+                              background: exp.accent,
+                              animation: `progress ${AUTOPLAY_MS}ms linear forwards`,
+                              animationPlayState: paused ? 'paused' : 'running',
+                            }}
+                            onAnimationEnd={() => go(1)}
+                          />
+                        ) : (
+                          active && <div className="h-full" style={{ background: exp.accent }} />
+                        )}
+                      </div>
+                      <p className="text-sm font-semibold text-white truncate">
+                        {exp.company}
+                        {exp.renamed && <span className="font-normal text-neutral-500"> ({exp.renamed})</span>}
+                      </p>
+                      <p className="text-xs text-neutral-500">{exp.period.split(' – ')[0]}</p>
+                    </button>
+                  )
+                })}
+              </div>
+            </motion.div>
+          )}
+        </AnimatePresence>
+
+        <p className="mt-4 text-xs text-neutral-600">Click a card for a closer look.</p>
       </div>
+
+      <AnimatePresence>
+        {openIndex !== null && (
+          <ExperienceModal index={openIndex} onClose={closeModal} onNavigate={stepModal} />
+        )}
+      </AnimatePresence>
     </section>
   )
 }

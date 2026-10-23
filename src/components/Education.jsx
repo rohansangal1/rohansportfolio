@@ -1,158 +1,95 @@
-import { useRef } from 'react'
-import { motion, useInView } from 'framer-motion'
 import { BookOpen, Star } from 'lucide-react'
-import { SectionHeading } from './About'
+import SectionHeading from './ui/SectionHeading'
+import TiltCard from './ui/TiltCard'
 
 const COURSES = [
-  'CMSC131 — OOP I',
-  'CMSC132 — OOP II',
-  'CMSC250 — Discrete Structures',
-  'MATH240 — Linear Algebra',
+  'Object Oriented Programming I',
+  'Data Structures & Algorithms',
+  'Computer Systems',
+  'Linear Algebra',
+  'Discrete Structures',
+  'Applied Probability & Statistics I',
 ]
 
-export default function Education() {
-  const ref = useRef(null)
-  const inView = useInView(ref, { once: true, margin: '-80px' })
+const HONORS = ['AP Scholar with Distinction', 'National Honor Society', 'High Honor Roll']
 
+function Stat({ label, value }) {
   return (
-    <section id="education" className="relative py-28 px-6 bg-white/[0.01]">
-      <div className="max-w-5xl mx-auto" ref={ref}>
-        <SectionHeading index="05" title="Education" inView={inView} />
+    <div className="p-3 rounded-sm bg-white/[0.04] border border-white/5">
+      <p className="text-[11px] uppercase tracking-[0.2em] text-neutral-500 mb-1">{label}</p>
+      <p className="font-display text-3xl tracking-wide text-white leading-none">{value}</p>
+    </div>
+  )
+}
+
+function Tags({ icon: Icon, title, items }) {
+  return (
+    <div>
+      <div className="flex items-center gap-2 mb-3">
+        <Icon size={13} className="text-neutral-500" />
+        <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-neutral-500">{title}</p>
+      </div>
+      <div className="flex flex-wrap gap-2">
+        {items.map((c) => (
+          <span key={c} className="text-xs px-2.5 py-1 rounded-sm bg-white/5 text-neutral-300">
+            {c}
+          </span>
+        ))}
+      </div>
+    </div>
+  )
+}
+
+export default function Education() {
+  return (
+    <section id="education" className="relative py-24 px-6 bg-black">
+      <div className="max-w-6xl mx-auto">
+        <SectionHeading eyebrow="Where I've studied" title="Education" />
 
         <div className="grid md:grid-cols-2 gap-6">
-          {/* UMD Card */}
-          <motion.div
-            initial={{ opacity: 0, y: 28 }}
-            animate={inView ? { opacity: 1, y: 0 } : {}}
-            transition={{ duration: 0.55, delay: 0.1 }}
-            className="relative group p-7 rounded-2xl border border-white/[0.08] bg-white/[0.03] hover:border-cyan-400/20 hover:bg-white/[0.05] transition-all duration-300 overflow-hidden"
-          >
-            {/* Accent line */}
-            <div
-              className="absolute top-0 left-0 right-0 h-[2px]"
-              style={{ background: 'linear-gradient(90deg, #22d3ee, #a78bfa)' }}
-            />
-
-            {/* Header */}
-            <div className="flex items-start gap-4 mb-5">
-              <div className="p-1.5 rounded-xl bg-white flex-shrink-0 mt-0.5 ring-1 ring-white/10 shadow-sm">
-                <img
-                  src="/terps.jpg"
-                  alt="University of Maryland Testudo mascot"
-                  loading="lazy"
-                  className="w-9 h-9 object-contain"
-                />
+          <TiltCard max={6} className="rounded-md bg-surface border border-white/5 overflow-hidden">
+            <div className="h-1 bg-brand" />
+            <div className="p-7">
+              <div className="flex items-start gap-4 mb-6">
+                <div className="p-1.5 rounded-md bg-white flex-shrink-0" style={{ transform: 'translateZ(30px)' }}>
+                  <img src="/terps.jpg" alt="University of Maryland Testudo mascot" loading="lazy" className="w-10 h-10 object-contain" />
+                </div>
+                <div>
+                  <h3 className="font-display text-3xl tracking-wide text-white leading-none">University of Maryland</h3>
+                  <p className="text-neutral-500 text-sm mt-1">College Park, MD</p>
+                </div>
               </div>
-              <div>
-                <h3 className="text-lg font-bold text-slate-100 leading-tight">
-                  University of Maryland
-                </h3>
-                <p className="text-slate-500 text-sm mt-0.5">College Park, MD</p>
+              <p className="text-white font-semibold mb-1">B.S. Computer Science</p>
+              <p className="text-brand-text text-sm font-medium mb-5">Machine Learning Specialization Track</p>
+              <div className="grid grid-cols-2 gap-3 mb-6">
+                <Stat label="GPA" value="3.36" />
+                <Stat label="Graduation" value="May 2028" />
               </div>
+              <Tags icon={BookOpen} title="Relevant Coursework" items={COURSES} />
             </div>
+          </TiltCard>
 
-            {/* Degree */}
-            <div className="mb-5">
-              <p className="text-slate-300 font-semibold text-sm mb-1">
-                B.S. Computer Science
-              </p>
-              <p className="text-cyan-400/80 text-sm font-mono">
-                Machine Learning Specialization Track
-              </p>
+          <TiltCard max={6} className="rounded-md bg-surface border border-white/5 overflow-hidden">
+            <div className="h-1 bg-neutral-600" />
+            <div className="p-7">
+              <div className="flex items-start gap-4 mb-6">
+                <div className="p-1.5 rounded-md bg-white/10 flex-shrink-0" style={{ transform: 'translateZ(30px)' }}>
+                  <img src="/ScotchPlainsFanwoodHS.png" alt="Scotch Plains-Fanwood High School Raiders logo" loading="lazy" className="w-10 h-10 object-contain" />
+                </div>
+                <div>
+                  <h3 className="font-display text-3xl tracking-wide text-white leading-none">Scotch Plains-Fanwood HS</h3>
+                  <p className="text-neutral-500 text-sm mt-1">Scotch Plains, NJ</p>
+                </div>
+              </div>
+              <p className="text-white font-semibold mb-1">High School Diploma</p>
+              <p className="text-neutral-400 text-sm font-medium mb-5">Graduated June 2025</p>
+              <div className="grid grid-cols-2 gap-3 mb-6">
+                <Stat label="GPA (UW)" value="3.96" />
+                <Stat label="GPA (W)" value="4.27" />
+              </div>
+              <Tags icon={Star} title="Honors" items={HONORS} />
             </div>
-
-            {/* Stats */}
-            <div className="grid grid-cols-2 gap-3 mb-6">
-              <div className="p-3 rounded-lg bg-white/[0.04] border border-white/[0.06]">
-                <p className="text-xs text-slate-500 mb-1 font-mono">GPA</p>
-                <p className="text-xl font-bold text-slate-100">3.36</p>
-              </div>
-              <div className="p-3 rounded-lg bg-white/[0.04] border border-white/[0.06]">
-                <p className="text-xs text-slate-500 mb-1 font-mono">Graduation</p>
-                <p className="text-base font-bold text-slate-100">May 2028</p>
-              </div>
-            </div>
-
-            {/* Courses */}
-            <div>
-              <div className="flex items-center gap-2 mb-3">
-                <BookOpen size={13} className="text-slate-500" />
-                <p className="text-xs font-mono text-slate-500 tracking-wider uppercase">
-                  Relevant Coursework
-                </p>
-              </div>
-              <div className="flex flex-wrap gap-2">
-                {COURSES.map((c) => (
-                  <span
-                    key={c}
-                    className="text-xs px-2.5 py-1 rounded-md border border-white/[0.07] bg-white/[0.04] text-slate-400 font-mono"
-                  >
-                    {c}
-                  </span>
-                ))}
-              </div>
-            </div>
-          </motion.div>
-
-          {/* High School Card */}
-          <motion.div
-            initial={{ opacity: 0, y: 28 }}
-            animate={inView ? { opacity: 1, y: 0 } : {}}
-            transition={{ duration: 0.55, delay: 0.18 }}
-            className="group p-7 rounded-2xl border border-white/[0.06] bg-white/[0.02] hover:border-white/[0.1] hover:bg-white/[0.035] transition-all duration-300"
-          >
-            <div className="flex items-start gap-4 mb-5">
-              <div className="p-1.5 rounded-xl bg-violet-400/10 flex-shrink-0 mt-0.5 ring-1 ring-white/10">
-                <img
-                  src="/ScotchPlainsFanwoodHS.png"
-                  alt="Scotch Plains-Fanwood High School Raiders logo"
-                  loading="lazy"
-                  className="w-9 h-9 object-contain"
-                />
-              </div>
-              <div>
-                <h3 className="text-lg font-bold text-slate-100 leading-tight">
-                  Scotch Plains-Fanwood High School
-                </h3>
-                <p className="text-slate-500 text-sm mt-0.5">Scotch Plains, NJ</p>
-              </div>
-            </div>
-
-            <div className="mb-5">
-              <p className="text-slate-300 font-semibold text-sm mb-1">High School Diploma</p>
-              <p className="text-violet-400/80 text-sm font-mono">Graduated June 2025</p>
-            </div>
-
-            <div className="grid grid-cols-2 gap-3 mb-6">
-              <div className="p-3 rounded-lg bg-white/[0.04] border border-white/[0.06]">
-                <p className="text-xs text-slate-500 mb-1 font-mono">GPA (UW)</p>
-                <p className="text-xl font-bold text-slate-100">3.96</p>
-              </div>
-              <div className="p-3 rounded-lg bg-white/[0.04] border border-white/[0.06]">
-                <p className="text-xs text-slate-500 mb-1 font-mono">GPA (W)</p>
-                <p className="text-xl font-bold text-slate-100">4.27</p>
-              </div>
-            </div>
-
-            <div>
-              <div className="flex items-center gap-2 mb-3">
-                <Star size={13} className="text-slate-500" />
-                <p className="text-xs font-mono text-slate-500 tracking-wider uppercase">
-                  Honors
-                </p>
-              </div>
-              <div className="flex flex-wrap gap-2">
-                {['AP Scholar with Distinction', 'National Honor Society', 'High Honor Roll'].map((h) => (
-                  <span
-                    key={h}
-                    className="text-xs px-2.5 py-1 rounded-md border border-white/[0.06] bg-white/[0.03] text-slate-400 font-mono"
-                  >
-                    {h}
-                  </span>
-                ))}
-              </div>
-            </div>
-          </motion.div>
+          </TiltCard>
         </div>
       </div>
     </section>
