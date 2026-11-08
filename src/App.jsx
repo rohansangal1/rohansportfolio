@@ -1,4 +1,5 @@
 import { MotionConfig } from 'framer-motion'
+import BootScreen from './components/BootScreen'
 import Navbar from './components/Navbar'
 import Hero from './components/Hero'
 import About from './components/About'
@@ -6,14 +7,22 @@ import Experience from './components/Experience'
 import Projects from './components/Projects'
 import Skills from './components/Skills'
 import Education from './components/Education'
-import BackToTop from './components/BackToTop'
+import { PROFILE } from './data'
 
 export default function App() {
   return (
     <MotionConfig reducedMotion="user">
-      <div className="relative min-h-screen bg-black text-neutral-200 overflow-x-hidden">
+      <a
+        href="#main"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-[110] focus:px-4 focus:py-2 focus:bg-accent focus:text-white focus:rounded"
+      >
+        Skip to main content
+      </a>
+      <BootScreen />
+      <div aria-hidden="true" className="fixed inset-0 page-bg pointer-events-none z-0" />
+      <div className="relative z-10 min-h-screen text-ink">
         <Navbar />
-        <main>
+        <main id="main">
           <Hero />
           <About />
           <Experience />
@@ -21,12 +30,8 @@ export default function App() {
           <Skills />
           <Education />
         </main>
-        <BackToTop />
-        <footer className="border-t border-white/10 py-10 text-center">
-          <p className="font-display text-brand-text text-3xl tracking-wider mb-2">RS</p>
-          <p className="text-neutral-500 text-sm">
-            Designed &amp; built by <span className="text-neutral-300">Rohan Sangal</span> · {new Date().getFullYear()}
-          </p>
+        <footer className="border-t border-white/10 py-8 pb-24 lg:pb-8 text-center font-mono text-xs text-muted">
+          © {new Date().getFullYear()} {PROFILE.name}
         </footer>
       </div>
     </MotionConfig>
