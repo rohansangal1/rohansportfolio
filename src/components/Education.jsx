@@ -1,95 +1,44 @@
-import { BookOpen, Star } from 'lucide-react'
-import SectionHeading from './ui/SectionHeading'
-import TiltCard from './ui/TiltCard'
-
-const COURSES = [
-  'Object Oriented Programming I',
-  'Data Structures & Algorithms',
-  'Computer Systems',
-  'Linear Algebra',
-  'Discrete Structures',
-  'Applied Probability & Statistics I',
-]
-
-const HONORS = ['AP Scholar with Distinction', 'National Honor Society', 'High Honor Roll']
-
-function Stat({ label, value }) {
-  return (
-    <div className="p-3 rounded-sm bg-white/[0.04] border border-white/5">
-      <p className="text-[11px] uppercase tracking-[0.2em] text-neutral-500 mb-1">{label}</p>
-      <p className="font-display text-3xl tracking-wide text-white leading-none">{value}</p>
-    </div>
-  )
-}
-
-function Tags({ icon: Icon, title, items }) {
-  return (
-    <div>
-      <div className="flex items-center gap-2 mb-3">
-        <Icon size={13} className="text-neutral-500" />
-        <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-neutral-500">{title}</p>
-      </div>
-      <div className="flex flex-wrap gap-2">
-        {items.map((c) => (
-          <span key={c} className="text-xs px-2.5 py-1 rounded-sm bg-white/5 text-neutral-300">
-            {c}
-          </span>
-        ))}
-      </div>
-    </div>
-  )
-}
+import { EDUCATION } from '../data'
+import { Chip, Reveal, PlainTitle } from './ui/primitives'
 
 export default function Education() {
   return (
-    <section id="education" className="relative py-24 px-6 bg-black">
-      <div className="max-w-6xl mx-auto">
-        <SectionHeading eyebrow="Where I've studied" title="Education" />
+    <section id="education" className="py-20 relative">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 w-full min-w-0 relative z-10 lg:pr-20">
+        <PlainTitle>Education</PlainTitle>
 
-        <div className="grid md:grid-cols-2 gap-6">
-          <TiltCard max={6} className="rounded-md bg-surface border border-white/5 overflow-hidden">
-            <div className="h-1 bg-brand" />
-            <div className="p-7">
-              <div className="flex items-start gap-4 mb-6">
-                <div className="p-1.5 rounded-md bg-white flex-shrink-0" style={{ transform: 'translateZ(30px)' }}>
-                  <img src="/terps.jpg" alt="University of Maryland Testudo mascot" loading="lazy" className="w-10 h-10 object-contain" />
+        <div className="grid gap-5 md:grid-cols-2">
+          {EDUCATION.map((ed, i) => (
+            <Reveal key={ed.school} delay={i * 0.08} className="h-full">
+              <article className="h-full rounded-2xl p-5 sm:p-6 bg-panel border border-line transition-all duration-500 hover:border-accent-soft/40 hover:-translate-y-1 hover:shadow-[0_0_30px_rgba(66,133,244,0.08)]">
+                <div className="flex flex-wrap items-center gap-2 mb-4 text-xs font-mono">
+                  <span className="text-gem-green">$</span>
+                  <span className="text-muted">cat</span>
+                  <span className="text-accent">education.md</span>
+                  <span className="ml-auto px-1.5 py-0.5 rounded border border-accent-soft/30 bg-accent-soft/10 text-accent-soft">
+                    HEAD → education
+                  </span>
                 </div>
-                <div>
-                  <h3 className="font-display text-3xl tracking-wide text-white leading-none">University of Maryland</h3>
-                  <p className="text-neutral-500 text-sm mt-1">College Park, MD</p>
+                <div className="flex items-start gap-4">
+                  <div className="w-12 h-12 shrink-0 rounded-lg bg-white p-1 flex items-center justify-center">
+                    <img src={ed.logo} alt="" loading="lazy" className="max-w-full max-h-full object-contain" />
+                  </div>
+                  <div className="min-w-0">
+                    <h3 className="font-bold text-ink text-lg leading-snug">{ed.degree}</h3>
+                    <p className="mt-1 text-sm font-mono text-muted">
+                      {ed.school} <span className="text-muted/60">•</span> <span className="text-accent">{ed.period}</span>
+                    </p>
+                  </div>
                 </div>
-              </div>
-              <p className="text-white font-semibold mb-1">B.S. Computer Science</p>
-              <p className="text-brand-text text-sm font-medium mb-5">Machine Learning Specialization Track</p>
-              <div className="grid grid-cols-2 gap-3 mb-6">
-                <Stat label="GPA" value="3.36" />
-                <Stat label="Graduation" value="May 2028" />
-              </div>
-              <Tags icon={BookOpen} title="Relevant Coursework" items={COURSES} />
-            </div>
-          </TiltCard>
-
-          <TiltCard max={6} className="rounded-md bg-surface border border-white/5 overflow-hidden">
-            <div className="h-1 bg-neutral-600" />
-            <div className="p-7">
-              <div className="flex items-start gap-4 mb-6">
-                <div className="p-1.5 rounded-md bg-white/10 flex-shrink-0" style={{ transform: 'translateZ(30px)' }}>
-                  <img src="/ScotchPlainsFanwoodHS.png" alt="Scotch Plains-Fanwood High School Raiders logo" loading="lazy" className="w-10 h-10 object-contain" />
+                <p className="mt-5 mb-2 text-[11px] font-mono uppercase tracking-wider text-muted">{ed.description}</p>
+                <div className="flex flex-wrap gap-1.5">
+                  {ed.tags.map((t) => (
+                    <Chip key={t}>{t}</Chip>
+                  ))}
                 </div>
-                <div>
-                  <h3 className="font-display text-3xl tracking-wide text-white leading-none">Scotch Plains-Fanwood HS</h3>
-                  <p className="text-neutral-500 text-sm mt-1">Scotch Plains, NJ</p>
-                </div>
-              </div>
-              <p className="text-white font-semibold mb-1">High School Diploma</p>
-              <p className="text-neutral-400 text-sm font-medium mb-5">Graduated June 2025</p>
-              <div className="grid grid-cols-2 gap-3 mb-6">
-                <Stat label="GPA (UW)" value="3.96" />
-                <Stat label="GPA (W)" value="4.27" />
-              </div>
-              <Tags icon={Star} title="Honors" items={HONORS} />
-            </div>
-          </TiltCard>
+              </article>
+            </Reveal>
+          ))}
         </div>
       </div>
     </section>
