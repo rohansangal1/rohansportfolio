@@ -4,6 +4,7 @@
 
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: 5rem;
 }
 
 html,
@@ -13,124 +14,206 @@ body {
 }
 
 body {
-  background: #131314;
-  color: #e3e3e3;
-  font-family: Inter, system-ui, sans-serif;
+  background: #131218;
+  color: #eee8dc;
+  font-family: 'EB Garamond', Georgia, serif;
+  font-size: 1.0625rem;
+  line-height: 1.7;
+  font-feature-settings: 'kern', 'liga';
+  text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
 ::selection {
-  background: rgba(66, 133, 244, 0.35);
+  background: rgba(216, 184, 138, 0.35);
   color: #fff;
 }
 
-/* Scrollbar */
 ::-webkit-scrollbar {
   width: 8px;
-  height: 8px;
 }
 ::-webkit-scrollbar-track {
-  background: #131314;
+  background: #131218;
 }
 ::-webkit-scrollbar-thumb {
-  background: #3c4043;
+  background: #3a3740;
   border-radius: 4px;
-}
-::-webkit-scrollbar-thumb:hover {
-  background: #4285f4;
 }
 
 @layer components {
-  /* Very faint grid plus soft blue/purple/pink glows at the top of the page */
-  .page-bg {
-    background-image:
-      radial-gradient(ellipse 60% 40% at 15% 0%, rgba(66, 133, 244, 0.16), transparent 70%),
-      radial-gradient(ellipse 50% 35% at 60% 5%, rgba(155, 114, 203, 0.12), transparent 70%),
-      radial-gradient(ellipse 40% 30% at 95% 10%, rgba(217, 101, 112, 0.1), transparent 70%),
-      linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px),
-      linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
-    background-size: 100% 100%, 100% 100%, 100% 100%, 56px 56px, 56px 56px;
+  /* Film grain over the whole page: grayscale fractal noise, tiled. */
+  .grain {
+    position: fixed;
+    inset: 0;
+    z-index: 60;
+    pointer-events: none;
+    opacity: 0.17;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    background-size: 220px 220px;
   }
 
-  .section-title {
-    @apply font-mono font-bold text-ink mb-12 sm:mb-16 flex items-center gap-2.5 sm:gap-3.5;
-    font-size: clamp(1.625rem, 5.5vw, 2.375rem);
-    line-height: 1.25;
-  }
-
-  /* Signature blue → purple → pink gradient */
-  .gem-gradient {
-    background-image: linear-gradient(90deg, #4285f4, #9b72cb, #d96570);
-  }
-  .gradient-text {
-    background-image: linear-gradient(90deg, #4285f4 0%, #9b72cb 45%, #d96570 100%);
-    -webkit-background-clip: text;
-    background-clip: text;
-    -webkit-text-fill-color: transparent;
-  }
-  .gradient-text-animated {
-    background-image: linear-gradient(90deg, #4285f4, #9b72cb, #d96570, #9b72cb, #4285f4);
-    background-size: 200% 100%;
-    -webkit-background-clip: text;
-    background-clip: text;
-    -webkit-text-fill-color: transparent;
-    animation: shimmer 6s linear infinite;
-  }
-
-  /* Card with a gradient border (padding-box / border-box trick) */
-  .gradient-border {
-    border: 1px solid transparent;
+  /* Soft amber / rose / lilac glow. Radial gradients are already soft, so no blur filter. */
+  .blob {
+    position: absolute;
+    border-radius: 50%;
+    pointer-events: none;
+    /* closest-side keeps every colour fading out before it reaches the element's edge */
     background:
-      linear-gradient(#1e1f20, #1e1f20) padding-box,
-      linear-gradient(135deg, #4285f4, #9b72cb, #d96570) border-box;
-  }
-  .gradient-border-accent {
-    border: 1px solid transparent;
-    background:
-      linear-gradient(#1e1f20, #1e1f20) padding-box,
-      linear-gradient(135deg, rgba(66, 133, 244, 0.6), rgba(155, 114, 203, 0.2), rgba(217, 101, 112, 0.5)) border-box;
+      radial-gradient(closest-side circle at 36% 48%, rgba(233, 173, 98, 0.8), rgba(233, 173, 98, 0)),
+      radial-gradient(closest-side circle at 62% 34%, rgba(157, 128, 210, 0.75), rgba(157, 128, 210, 0)),
+      radial-gradient(closest-side circle at 60% 66%, rgba(217, 97, 108, 0.75), rgba(217, 97, 108, 0));
+    filter: blur(24px);
+    animation: drift 26s ease-in-out infinite alternate;
   }
 
-  .chip {
-    @apply font-mono text-xs px-2 py-1 rounded-md transition-all duration-300 hover:scale-105 select-none;
-    background: rgba(138, 180, 248, 0.07);
-    border: 1px solid rgba(138, 180, 248, 0.2);
-    color: #a8c7fa;
+  /*
+   * Hero/contact glow: three palettes stacked and cross-faded on a slow cycle while the
+   * whole thing turns. Each layer is visible for a third of the cycle; the negative delays
+   * offset them so one fades in exactly as the previous fades out.
+   */
+  .glow {
+    position: absolute;
+    pointer-events: none;
+    animation: drift 26s ease-in-out infinite alternate;
   }
-  .chip:hover {
-    border-color: rgba(197, 138, 249, 0.5);
-    box-shadow: 0 0 10px rgba(66, 133, 244, 0.25);
+  .glow-spin {
+    position: absolute;
+    inset: 0;
+    animation: spin-slow 140s linear infinite;
+    will-change: transform;
   }
-
-  .boot-line {
+  .glow-layer {
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    filter: blur(24px);
     opacity: 0;
-    animation: bootLine 0.25s ease-out forwards;
+    /* 3 palettes x 3.5s each = 10.5s cycle */
+    animation: glow-fade 10.5s linear infinite;
   }
-  .boot-fill {
-    animation: bootFill 0.9s ease-out 0.75s both;
+  .glow-layer.p1 {
+    background:
+      radial-gradient(closest-side circle at 36% 48%, rgba(233, 173, 98, 0.8), rgba(233, 173, 98, 0)),
+      radial-gradient(closest-side circle at 62% 34%, rgba(157, 128, 210, 0.75), rgba(157, 128, 210, 0)),
+      radial-gradient(closest-side circle at 60% 66%, rgba(217, 97, 108, 0.75), rgba(217, 97, 108, 0));
+  }
+  .glow-layer.p2 {
+    animation-delay: -7s;
+    background:
+      radial-gradient(closest-side circle at 36% 48%, rgba(239, 138, 111, 0.8), rgba(239, 138, 111, 0)),
+      radial-gradient(closest-side circle at 62% 34%, rgba(91, 98, 201, 0.75), rgba(91, 98, 201, 0)),
+      radial-gradient(closest-side circle at 60% 66%, rgba(192, 79, 141, 0.75), rgba(192, 79, 141, 0));
+  }
+  .glow-layer.p3 {
+    animation-delay: -3.5s;
+    background:
+      radial-gradient(closest-side circle at 36% 48%, rgba(99, 183, 176, 0.72), rgba(99, 183, 176, 0)),
+      radial-gradient(closest-side circle at 62% 34%, rgba(176, 132, 214, 0.75), rgba(176, 132, 214, 0)),
+      radial-gradient(closest-side circle at 60% 66%, rgba(90, 127, 214, 0.75), rgba(90, 127, 214, 0));
+  }
+
+  .eyebrow {
+    font-family: 'EB Garamond', Georgia, serif;
+    font-size: 0.74rem;
+    letter-spacing: 0.28em;
+    text-transform: uppercase;
+    color: #aaa395;
+  }
+
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 px-8 py-3.5 text-[1.05rem] transition-colors duration-300;
+    border: 1px solid rgba(238, 232, 220, 0.7);
+  }
+  .btn-solid {
+    background: #eee8dc;
+    color: #131218;
+  }
+  .btn-solid:hover {
+    background: #fff;
+  }
+  .btn-ghost {
+    color: #eee8dc;
+  }
+  .btn-ghost:hover {
+    background: rgba(238, 232, 220, 0.08);
+  }
+
+  .link {
+    background-image: linear-gradient(currentColor, currentColor);
+    background-size: 0% 1px;
+    background-position: 0 100%;
+    background-repeat: no-repeat;
+    transition: background-size 0.4s ease;
+  }
+  .link:hover,
+  .link:focus-visible {
+    background-size: 100% 1px;
+  }
+
+  /* Double rule, like the border of a printed card. */
+  .card-frame {
+    border: 1px solid rgba(238, 232, 220, 0.16);
+    outline: 1px solid rgba(238, 232, 220, 0.08);
+    outline-offset: 7px;
+  }
+
+  .dash-list > li {
+    position: relative;
+    padding-left: 1.5rem;
+  }
+  .dash-list > li::before {
+    content: '—';
+    position: absolute;
+    left: 0;
+    color: #726c62;
+  }
+
+  .reveal {
+    opacity: 0;
+    transform: translateY(14px);
+    transition: opacity 0.9s ease, transform 0.9s ease;
+  }
+  .reveal.is-visible {
+    opacity: 1;
+    transform: none;
   }
 }
 
-@keyframes bootLine {
-  from { opacity: 0; transform: translateX(-6px); }
-  to { opacity: 1; transform: translateX(0); }
-}
-@keyframes bootFill {
-  from { width: 0%; }
-  to { width: 100%; }
+@keyframes drift {
+  0% {
+    transform: translate(0, 0) rotate(0deg) scale(1);
+  }
+  50% {
+    transform: translate(-4%, 3%) rotate(14deg) scale(1.05);
+  }
+  100% {
+    transform: translate(3%, -2%) rotate(-10deg) scale(0.97);
+  }
 }
 
-@layer utilities {
-  .scrollbar-hide {
-    -ms-overflow-style: none;
-    scrollbar-width: none;
+@keyframes spin-slow {
+  to {
+    transform: rotate(360deg);
   }
-  .scrollbar-hide::-webkit-scrollbar {
-    display: none;
+}
+
+/* Visible for one third of the cycle, with a gentle cross-fade at each end. */
+@keyframes glow-fade {
+  0% {
+    opacity: 0;
   }
-  .pb-safe {
-    padding-bottom: env(safe-area-inset-bottom);
+  11% {
+    opacity: 1;
+  }
+  33.3% {
+    opacity: 1;
+  }
+  44.4% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 0;
   }
 }
 
@@ -138,11 +221,18 @@ body {
   html {
     scroll-behavior: auto;
   }
-  *,
-  *::before,
-  *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
+  .blob,
+  .glow,
+  .glow-spin,
+  .glow-layer {
+    animation: none;
+  }
+  .glow-layer.p1 {
+    opacity: 1;
+  }
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
   }
 }
