@@ -1,90 +1,109 @@
-import { ArrowUpRight, BookMarked, Github } from 'lucide-react'
-import { PROJECTS, SOCIALS, LANGUAGE_COLORS } from '../data'
-import { Chip, PlainTitle, Reveal } from './ui/primitives'
+import { FEATURED_PROJECT as F, PROJECTS } from '../data'
+import Section, { Ornament, TechLine } from './Section'
 
-function RepoCard({ project }) {
-  const { title, status, period, language, description, points, tech, links } = project
+function Links({ links }) {
+  if (!links?.length) return null
   return (
-    <article className="group h-full flex flex-col rounded-2xl p-5 sm:p-6 bg-panel border border-line transition-all duration-500 hover:border-accent-soft/40 hover:-translate-y-1 hover:shadow-[0_0_30px_rgba(66,133,244,0.1)]">
-      <div className="flex items-start justify-between gap-3">
-        <div className="flex items-center gap-2 min-w-0">
-          <BookMarked className="w-4 h-4 text-muted shrink-0" />
-          <h3 className="font-semibold text-accent group-hover:underline truncate">{title}</h3>
-          <span className="shrink-0 text-[10px] font-mono px-2 py-0.5 rounded-full border border-white/20 text-muted">
-            {status}
-          </span>
+    <div className="mt-6 flex gap-6">
+      {links.map((l) => (
+        <a key={l.href} href={l.href} target="_blank" rel="noreferrer" className="eyebrow !text-ivory link pb-0.5">
+          {l.label} ↗
+        </a>
+      ))}
+    </div>
+  )
+}
+
+function Featured() {
+  return (
+    <article className="reveal card-frame relative bg-ivory/[0.025] px-6 py-12 sm:px-14 sm:py-16">
+      <header className="text-center">
+        <p className="eyebrow">
+          Featured <span className="mx-2 text-faint">·</span> {F.status} <span className="mx-2 text-faint">·</span> {F.period}
+        </p>
+        <h3 className="mt-5 font-display font-light text-6xl sm:text-7xl leading-none">{F.title}</h3>
+        <p className="mt-3 font-display italic text-2xl text-gold">{F.kicker}</p>
+        <p className="mx-auto mt-7 max-w-2xl text-[1.2rem] leading-relaxed text-ivory/90">{F.description}</p>
+        <p className="mx-auto mt-5 max-w-xl italic text-muted">{F.nameNote}</p>
+        <Ornament className="mt-10" />
+      </header>
+
+      <div className="mt-12 grid gap-12 md:grid-cols-2 md:gap-16">
+        <div>
+          <p className="eyebrow mb-4">The problem</p>
+          <div className="space-y-4 text-ivory/85">
+            {F.problem.map((p, i) => (
+              <p key={i}>{p}</p>
+            ))}
+          </div>
+        </div>
+        <div>
+          <p className="eyebrow mb-4">One agent, four modes</p>
+          <dl className="space-y-3">
+            {F.modes.map((m) => (
+              <div key={m.name}>
+                <dt className="inline font-display italic text-xl text-ivory">{m.name}</dt>{' '}
+                <dd className="inline text-ivory/80">{m.text}</dd>
+              </div>
+            ))}
+          </dl>
         </div>
       </div>
-      <div className="mt-2 flex items-center gap-3 text-xs text-muted font-mono">
-        <span className="inline-flex items-center gap-1.5">
-          <span className="w-2.5 h-2.5 rounded-full" style={{ background: LANGUAGE_COLORS[language] || '#888' }} />
-          {language}
-        </span>
-        <span>{period}</span>
-      </div>
 
-      <p className="mt-4 text-sm text-muted leading-relaxed">{description}</p>
-      <ul className="mt-3 space-y-2">
-        {points.map((p, i) => (
-          <li key={i} className="flex gap-2 text-sm text-muted leading-relaxed">
-            <span className="text-accent font-mono shrink-0">&gt;</span>
-            <span>{p}</span>
-          </li>
-        ))}
-      </ul>
-
-      <div className="mt-auto pt-5 flex flex-wrap gap-1.5">
-        {tech.map((t) => (
-          <Chip key={t}>{t}</Chip>
-        ))}
-      </div>
-
-      {links.length > 0 && (
-        <div className="mt-4 flex gap-4">
-          {links.map((l) => (
-            <a
-              key={l.label}
-              href={l.href}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 text-sm font-mono text-ink hover:text-accent transition-colors"
-            >
-              <Github className="w-4 h-4" />
-              {l.label}
-              <ArrowUpRight className="w-3.5 h-3.5" />
-            </a>
+      <div className="mt-14">
+        <p className="eyebrow mb-4">One change, five roles</p>
+        <p className="italic text-ivory/85">{F.example.lead}</p>
+        <dl className="mt-6 border-t border-line">
+          {F.example.rows.map((r) => (
+            <div key={r.role} className="grid gap-1 border-b border-line py-4 sm:grid-cols-[170px_1fr_90px] sm:gap-6 sm:items-baseline">
+              <dt className="eyebrow !text-ivory/90">{r.role}</dt>
+              <dd className="font-display text-[1.25rem] leading-snug text-ivory/90">{r.text}</dd>
+              <dd className="italic text-sm text-faint sm:text-right">{r.mode}</dd>
+            </div>
           ))}
-        </div>
-      )}
+        </dl>
+        <p className="mt-3 text-sm italic text-faint">{F.example.note}</p>
+      </div>
+
+      <div className="mt-14">
+        <p className="eyebrow mb-4">What I'm building</p>
+        <ul className="dash-list space-y-3 text-ivory/85">
+          {F.points.map((p, i) => (
+            <li key={i}>{p}</li>
+          ))}
+        </ul>
+        <TechLine items={F.tech} className="mt-8 text-center" />
+        <Links links={F.links} />
+      </div>
     </article>
   )
 }
 
 export default function Projects() {
   return (
-    <section id="projects" className="py-20 relative">
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 w-full min-w-0 relative z-10 lg:pr-20">
-        <PlainTitle>Projects</PlainTitle>
+    <Section id="projects" numeral="III" title="Projects">
+      <Featured />
 
-        <div className="grid gap-5 lg:grid-cols-2">
-          {PROJECTS.map((p, i) => (
-            <Reveal key={p.title} delay={i * 0.08} className="h-full">
-              <RepoCard project={p} />
-            </Reveal>
-          ))}
-        </div>
-
-        <Reveal className="mt-8 text-center">
-          <a
-            href={SOCIALS.github.href}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 font-mono text-sm text-accent hover:text-accent transition-colors"
-          >
-            View all repositories on GitHub →
-          </a>
-        </Reveal>
+      <div className="mt-16 grid gap-10 md:grid-cols-2">
+        {PROJECTS.map((p) => (
+          <article key={p.title} className="reveal flex flex-col border border-line p-8 sm:p-10 transition-colors duration-500 hover:border-ivory/30">
+            <p className="eyebrow">
+              {p.status} <span className="mx-2 text-faint">·</span> {p.period}
+            </p>
+            <h3 className="mt-4 font-display text-[2.1rem] leading-tight">{p.title}</h3>
+            <p className="mt-4 text-ivory/85">{p.description}</p>
+            <ul className="dash-list mt-5 space-y-2.5 text-[0.98rem] text-muted">
+              {p.points.map((pt, i) => (
+                <li key={i}>{pt}</li>
+              ))}
+            </ul>
+            <div className="mt-auto pt-7">
+              <TechLine items={p.tech} />
+              <Links links={p.links} />
+            </div>
+          </article>
+        ))}
       </div>
-    </section>
+    </Section>
   )
 }
