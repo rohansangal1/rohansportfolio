@@ -180,6 +180,81 @@ body {
   }
 }
 
+/*
+ * Experience: hovering (or tabbing to) a company name pops up a screenshot of its site.
+ * Only on devices with a real hover; on touch screens the name is just a link.
+ */
+.site-preview {
+  display: none;
+}
+@media (hover: hover) and (pointer: fine) {
+  .site-preview {
+    display: block;
+    position: absolute;
+    left: 0;
+    top: calc(100% + 0.6rem);
+    z-index: 30;
+    width: 320px;
+    overflow: hidden;
+    background: #18171e;
+    border: 1px solid rgba(238, 232, 220, 0.2);
+    box-shadow: 0 24px 60px -12px rgba(0, 0, 0, 0.7);
+    pointer-events: none;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(6px) scale(0.98);
+    transform-origin: top left;
+    transition: opacity 0.22s ease, transform 0.22s ease, visibility 0s linear 0.22s;
+  }
+  .site-preview img {
+    border-bottom: 1px solid rgba(238, 232, 220, 0.12);
+  }
+  .site-preview-wrap:hover .site-preview,
+  .site-preview-wrap:has(a:focus-visible) .site-preview {
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+    transition: opacity 0.22s ease, transform 0.22s ease, visibility 0s;
+  }
+}
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: reduce) {
+  .site-preview {
+    transform: none;
+    transition: none;
+  }
+}
+
+/* Mini basketball game in the hero: drags/swipes inside it never scroll or select the page. */
+.hoop-canvas {
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  -webkit-tap-highlight-color: transparent;
+  cursor: grab;
+}
+.hoop-canvas:active {
+  cursor: grabbing;
+}
+.hoop-canvas:focus {
+  outline: none;
+}
+.hoop-canvas:focus-visible {
+  outline: 1px solid #d8b88a;
+  outline-offset: 3px;
+}
+.hoop-hint-coarse {
+  display: none;
+}
+@media (pointer: coarse) {
+  .hoop-hint-fine {
+    display: none;
+  }
+  .hoop-hint-coarse {
+    display: inline;
+  }
+}
+
 @keyframes drift {
   0% {
     transform: translate(0, 0) rotate(0deg) scale(1);
